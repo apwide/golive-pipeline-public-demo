@@ -23,16 +23,16 @@ jobs:
         working-directory: ./apps
         run: echo "VERSION=$(cat ${{ env.PRJ }}.properties | grep VERSION | cut -d'=' -f2)" >> $GITHUB_ENV
 
-      - id: tag
-        uses: actions/github-script@v5
-        with:
-          script: |
-            github.rest.git.createRef({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: 'refs/tags/${{ env.PRJ}}-${{ env.VERSION }}',
-              sha: context.sha
-            })
+#      - id: tag
+#        uses: actions/github-script@v5
+#        with:
+#          script: |
+#            github.rest.git.createRef({
+#              owner: context.repo.owner,
+#              repo: context.repo.repo,
+#              ref: 'refs/tags/${{ env.PRJ}}-${{ env.VERSION }}',
+#              sha: context.sha
+#            })
 
       - id: create-update-version
         uses: apwide/golive-send-release-info@develop
