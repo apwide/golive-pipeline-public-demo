@@ -34,7 +34,7 @@ jobs:
             })
 
       - id: create-update-version
-        uses: apwide/golive-send-release-info@main
+        uses: apwide/golive-send-release-info@v2
         env:
           VERSION_NAME: '${{env.APP}} ${{env.VERSION}}'
         with:
