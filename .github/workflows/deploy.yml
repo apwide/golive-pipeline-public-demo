@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
 
       - id: notify-golive-deploy-ongoing
-        uses: apwide/golive-send-environment-info@develop
+        uses: apwide/golive-send-environment-info@v2
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           goliveToken: ${{ secrets.GOLIVE_TOKEN }}
@@ -37,7 +37,7 @@ jobs:
         run: sleep 10
 
       - id: notify-golive-deploy-done
-        uses: apwide/golive-send-environment-info@develop
+        uses: apwide/golive-send-environment-info@v2
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           goliveToken: ${{ secrets.GOLIVE_TOKEN }}
