@@ -36,7 +36,7 @@ jobs:
       - id: create-update-version
         uses: apwide/golive-send-release-info@v2
         env:
-          VERSION_NAME: '${{env.APP}} ${{env.VERSION}}'
+          VERSION_NAME: '${{env.APP}}-PRD ${{env.VERSION}}'
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           goliveToken: ${{ secrets.GOLIVE_TOKEN }}
@@ -45,3 +45,14 @@ jobs:
           versionName: '${{ env.VERSION_NAME}}'
           issueKeysFromCommitHistory: true
           sendJiraNotification: false
+
+      - id: push-deployment-to-env
+        uses: apwide/golive-send-environment-info@develop
+        with:
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          goliveToken: ${{ secrets.GOLIVE_TOKEN }}
+          goliveUrl: ${{ vars.GOLIVE_URL }}
+          targetEnvironmentName: ERP Production
+          deploymentVersionName: '${{ env.VERSION_NAME}}'
+          environmentStatusName: Deploy
+          deploymentIssueKeysFromCommitHistory: false
