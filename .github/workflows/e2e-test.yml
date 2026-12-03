@@ -57,4 +57,4 @@ jobs:
           targetEnvironmentName: ERP Staging
           deploymentVersionName: '${{ env.VERSION_NAME}}'
           environmentStatusName: Deploy
-          deploymentIssueKeysFromCommitHistory: false
+          deploymentIssueKeysFromCommitHistory: true
