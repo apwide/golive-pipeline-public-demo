@@ -41,6 +41,7 @@ jobs:
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           goliveToken: ${{ secrets.GOLIVE_TOKEN }}
+          goliveUrl: ${{ vars.GOLIVE_URL }}
           targetApplicationName: ${{ env.APP }}
           versionName: '${{ env.VERSION_NAME}}'
           issueKeysFromCommitHistory: true

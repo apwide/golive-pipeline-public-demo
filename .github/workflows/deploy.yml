@@ -28,6 +28,7 @@ jobs:
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           goliveToken: ${{ secrets.GOLIVE_TOKEN }}
+          goliveUrl: ${{ vars.GOLIVE_URL }}
           targetEnvironmentName: ${{ inputs.envName }}
           environmentStatusName: Deploy
           deploymentIssueKeysFromCommitHistory: false
@@ -40,6 +41,7 @@ jobs:
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           goliveToken: ${{ secrets.GOLIVE_TOKEN }}
+          goliveUrl: ${{ vars.GOLIVE_URL }}
           targetEnvironmentName: ${{ inputs.envName }}
           deploymentVersionName: ${{inputs.version}}
           environmentStatusName: Up
