@@ -48,6 +48,8 @@ jobs:
 
       - id: push-deployment-to-env
         uses: apwide/golive-send-environment-info@develop
+        env:
+          VERSION_NAME: '${{env.APP}} ${{env.VERSION}}'
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           goliveToken: ${{ secrets.GOLIVE_TOKEN }}
